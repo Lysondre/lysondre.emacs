@@ -15,6 +15,8 @@
 
 (setq display-line-numbers-type 'relative)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
+(add-to-list 'auto-mode-alist '("\\.m\\'" . octave-mode))
+
 
 (set-face-attribute 'default nil
                     :font "JetBrainsMono Nerd Font"
@@ -62,7 +64,10 @@
   (setq dashboard-startup-banner (cons banner-image-path banner-image-placeholder-path))
   (setq dashboard-center-content t)
   (setq dashboard-banner-logo-title "Welcome, Operator")
-  (setq dashboard-image-extra-props '(:scale 0.5)))
+  (setq dashboard-image-extra-props '(:scale 0.5))
+  (setq dashboard-items '((recents   . 5)
+                          (projects  . 5)
+                          (bookmarks . 5))))
 
 (setq eldoc-idle-delay 0.1)
 
@@ -140,6 +145,13 @@
   "v" #'split-window-right
   "h" #'split-window-below)
 
+(defvar-keymap my/project-map
+  :doc "Project navigation keymap"
+  :prefix t
+  "f" #'project-find-file
+  "g" #'project-find-regexp
+  "p" #'project-switch-project)
+
 (defun meow-setup ()
   (setq meow-cheatsheet-layout meow-cheatsheet-layout-qwerty)
   (meow-motion-define-key
@@ -160,6 +172,7 @@
    '("0" . meow-digit-argument)
    '("/" . meow-keypad-describe-key)
    '("?" . meow-cheatsheet)
+   '("p" . my/project-map)
    '("s" . my/split-map)
    '("w" . my/window-map))
   (meow-normal-define-key
@@ -254,3 +267,15 @@
 (setq sh-indentation 4)
 (setq octave-block-offset 4)
 (setq python-indent-offset 4)
+
+(add-hook 'emacs-lisp-mode-hook #'flymake-mode)
+
+(use-package corfu
+  :ensure t
+  :custom
+  (corfu-auto t)
+  (corfu-auto-delay 0.1)
+  (corfu-auto-prefix 2)
+  (corfu-cycle t)
+  :init
+  (global-corfu-mode))
