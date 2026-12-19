@@ -1,0 +1,72 @@
+* Welcome to my config
+I've been using neovim for the better part of 5 years. You won't see it in my neovim config because I've remade my repo a bunch of times, originally keeping it on my privately hosted repo. In December 2026, I decided to try emacs for fun, because why not? The world is my oyster, I wanna know what I'm missing out on. It took some time, I was dedicated to trying out the default keybinds for real and building my config from scratch, no distributions here. The more I used it, the more I liked it, and honestly, it hardly took a week to get used to the keybinds, but then I tried meow, and I love it. Now I'm a diehard emacs user. I don't plan on using org-roam or org-mode yet, obsidian is still pretty fine, but you bet my code editing happens in here. Let me give you a tour.
+
+* Table of Contents :TOC:
+- [[#welcome-to-my-config][Welcome to my config]]
+- [[#ui-elements][UI elements]]
+  - [[#font][Font]]
+  - [[#tweaks][Tweaks]]
+  - [[#theme][Theme]]
+  - [[#org][Org]]
+  - [[#scrolling][Scrolling]]
+  - [[#dashboard][Dashboard]]
+- [[#coding][Coding]]
+  - [[#lsp-with-eglot][LSP with eglot]]
+  - [[#editing-with-meow][Editing with meow]]
+  - [[#treesitter][Treesitter]]
+  - [[#fennel][Fennel]]
+- [[#personal-libraries][Personal libraries]]
+  - [[#custom-functionsel][custom-functions.el]]
+- [[#features-to-add-in-the-future][Features to add in the future]]
+  - [[#inline-errors][Inline errors]]
+  - [[#suggestions][Suggestions]]
+  - [[#cppreference-visible-in-editor][cppreference visible in editor]]
+
+* UI elements
+** Font
+I use JetBrains Mono (with Nerd Font patch) as my programming font. It's nice, it's clean, I like it.
+I use Inter as a variable pitch font, but you'll notice that while I set it, I didn't setup emacs to actually use a variable pitch font, which woul be nice in random org files such as this one. TODO.
+And I use font ligatures because they're nice and I like them.
+
+** Tweaks
+I use hyprland and I come from neovim, so I set it up to look exactly like my neovim config. I hid the scroll bars, the tool bar, put a custom startup screen and added a small padding just like in kitty terminal. I added a tiny bit of line spacing, honestly 0.1 up and down is perfectly good. I have window dividers, but TODO actually style it. For now the default is perfectly fine though.
+
+** Theme
+I use catppuccin mocha as my theme, though honestly the mocha part is probably not that important since I override the background color to #0E1215, because I like it and it makes a nice contrast. I tried setting a 93% opacity in the background but it wouldn't work on my macbook, I'll try again when I'm back on my main linux setup.
+
+** Org
+I still have commented out org-roam stuff I'm not gonna use, org-bullets too I tried it out but I'm not gonna stick with it. I have toc-org that generates tables of content, I might even use it here, if you see a table of content, that's how I did it. Org modern looks clean.
+
+** Scrolling
+8 lines of margin, doesn't wait for cursor to leave view to move.
+
+** Dashboard
+Didn't change anything here other than the banner image and centering horizontally. Why didn't I include "Endfield_Industries.png" in the repo? I don't own the image. That's about it.
+
+* Coding
+** LSP with eglot
+I use eglot for the LSP support, nothing surprising here. I had a setup once where I had inline error messages, I'll do it again sooner or later, but right now honestly I kinda like the relaxing vibe where the editor isn't looking at me. I write code, there are some squiggles sometimes, I use compile mode and I figure it out from there. Reminds me that TODO include a keybind for bringing up compile mode.
+
+** Editing with meow
+Okay, at first I wasn't that sold. I'm used to neovim, so I wanted to try evil, but I heard it was a bit slower and it relied on compatibility plugins for some emacs modes, whilst meow plays nicer. So I tried it. It felt a bit backward at first, and I fumbled a lot. But honestly, it's growing on me. Select first, act second. Very simple. And using space-x-<letter> lets me leverage my one week of using default keybinds to my advantage.
+So what did I change from the default QWERTY setup? First, I added space-w as a lead for window operations. Now, I didn't invent that. I got that from doom-emacs like 3 weeks ago (I know not exactly start of December I cheated) and I liked that enough to port it into neovim, before I ported it into meow now! I also added space-s as a lead for splits, v is for vertical and h is for horizontal. I switched d from meow-delete to meow-kill which is what I expected the behaviour to be, / to open visit like neovim search, I added V for meow-line like neovim but honestly I ended up still sticking to x for that. I think that's about it for now.
+
+** Treesitter
+yes
+
+** Fennel
+I use hyprland, and now that I'm an elisp enjoyer I figured I could use fennel for my hyprland lua config, and I rewrote the little helper library I made for my hyprland config but in fennel, I enjoy.
+
+* Personal libraries
+** custom-functions.el
+Currently placeholder location for personally useful functions. Right now it only includes functions to wrap words with various delimiters. TODO is to reimplement them to do the same thing around a selection, to work better with meow. One of those things I miss having from mini.surround.
+
+* Features to add in the future
+** Inline errors
+I like the chill vibe of not having them, I'll keep them toggleable but I think I'll bring them back.
+
+** Suggestions
+I also avoided them to leave me alone while I type but I do kinda miss using them too. Just a simple package to have drop down suggestions as I type.
+
+** cppreference visible in editor
+I would love to setup being able to query cppreference locally from emacs and opening the page in another window. I think that would be rather cool. If I can do the same thing with python that would also be pretty swell.
