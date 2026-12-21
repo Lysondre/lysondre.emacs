@@ -50,7 +50,9 @@
 
 (setopt treesit-enabled-modes t)
 
-(setq window-divider-default-places t)
+(setq window-divider-default-places t
+      window-divider-default-right-width 3
+      window-divider-default-bottom-width 3)
 (window-divider-mode 1)
 
 (setq banner-image-placeholder-path (expand-file-name "banner-placeholder.txt" user-emacs-directory))
@@ -279,3 +281,7 @@
   (corfu-cycle t)
   :init
   (global-corfu-mode))
+
+(use-package eat
+  :ensure t
+  :hook (eshell-load . eat-eshell-mode))

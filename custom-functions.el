@@ -3,6 +3,7 @@
 ;; a little bunch of custom functions made for my own use
 
 (defun insert-char-at (position char)
+  :doc "Place a character at a specific position"
   (save-excursion
     (goto-char position)
     (insert char)))
